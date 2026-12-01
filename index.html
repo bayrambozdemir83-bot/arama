@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   
-  <!-- Yönlendirme hedefi: ariyorumseni.net -->
+  <!-- Otomatik yönlendirme: 2 saniye sonra ariyorumseni.net -->
   <meta http-equiv="refresh" content="2; url=https://ariyorumseni.net">
   
   <title>Sohbet Edelim - Canlı Sohbet</title>
 
-  <!-- OG etiketleri: görsel ve url aramayap.vercel.app üzerinde -->
+  <!-- OG etiketleri (görsel aramayap'ta) -->
   <meta property="og:title" content="Sohbet Edelim - Canlı Sohbet" />
   <meta property="og:description" content="Yeni arkadaşlıklar kur, canlı sohbete katıl!" />
   <meta property="og:image" content="https://aramayap.vercel.app/3.jpg" />
@@ -36,12 +36,10 @@
 </head>
 <body class="min-h-screen flex items-center justify-center p-6">
 
-  <!-- KART: görsel aramayap'tan, tıklayınca ariyorumseni.net'e gider -->
-  <a href="https://ariyorumseni.net" 
-     class="block max-w-sm w-full bg-slate-800 rounded-2xl shadow-xl overflow-hidden 
-            hover:scale-105 transition-transform duration-300">
+  <!-- KART (tıklanabilir değil, sadece görüntü) -->
+  <div class="block max-w-sm w-full bg-slate-800 rounded-2xl shadow-xl overflow-hidden">
     
-    <!-- Kart Görseli (aramayap.vercel.app'ten) -->
+    <!-- Kart Görseli -->
     <div class="relative">
       <img src="https://aramayap.vercel.app/3.jpg" alt="Sohbet" class="w-full h-48 object-cover">
       <span class="absolute top-3 right-3 bg-green-500 text-xs px-2 py-1 rounded-full">
@@ -59,12 +57,12 @@
         <span class="text-slate-400 text-xs">
           <i class="fa-solid fa-users mr-1"></i> Çevrimiçi
         </span>
-        <span class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg text-sm font-semibold">
+        <span class="bg-blue-600 px-4 py-2 rounded-lg text-sm font-semibold">
           Katıl <i class="fa-solid fa-arrow-right ml-1"></i>
         </span>
       </div>
     </div>
-  </a>
+  </div>
 
   <!-- Geri sayım -->
   <div class="fixed bottom-4 text-center w-full text-slate-400 text-xs">
@@ -75,6 +73,7 @@
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
 
+    // Geri sayım (meta refresh ile senkron)
     let s = 2;
     const el = document.getElementById('count');
     const iv = setInterval(() => {
